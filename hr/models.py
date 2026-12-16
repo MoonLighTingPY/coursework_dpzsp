@@ -55,11 +55,11 @@ class Leave(EmployeeRecord):
 		verbose_name = 'leave request'
 
 	def clean(self):
-		if not (self.start and self.end and self.employee_id):
+		if not (self.start and self.end):
 			return
 		if self.end < self.start:
 			raise ValidationError('End date must not precede start date.')
-		if self.status == self.Status.APPROVED:
+		if self.employee_id and self.status == self.Status.APPROVED:
 			conflicts = Leave.objects.filter(employee_id=self.employee_id, status=self.Status.APPROVED,
 											 start__lte=self.end, end__gte=self.start)
 			if conflicts.exclude(pk=self.pk).exists():
