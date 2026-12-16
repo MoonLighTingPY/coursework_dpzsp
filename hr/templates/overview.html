@@ -4,24 +4,28 @@
 <h1>Company overview</h1>
 <div class="cards">
   {% for report in reports %}
-    <section {% if forloop.first %}class="dark"{% endif %}>
-      <small>{{ report.title }}</small><strong>{{ report.total }}</strong>
-      {% for name, value in report.rows %}<div class="row">{{ name }}<b>{{ value }}</b></div>{% endfor %}
-    </section>
+  <section {% if forloop.first %}class="dark" {% endif %}>
+    <small>{{ report.title }}</small><strong>{{ report.total }}</strong>
+    {% for name, value in report.rows %}<div class="row">{{ name }}<b>{{ value }}</b></div>{% endfor %}
+  </section>
   {% endfor %}
 </div>
 <section>
   <h2>Waiting for review</h2>
   {% for item in pending %}
-    <div class="row"><b>{{ item.employee }}</b><span>{{ item.get_kind_display }}</span>
-      <span>{{ item.start|date:'j M Y' }} – {{ item.end|date:'j M Y' }}</span>
-      <a href="{% url 'admin:hr_leave_change' item.pk %}">Review</a></div>
+  <div class="row"><b>{{ item.employee }}</b><span>{{ item.get_kind_display }}</span>
+    <span>{{ item.start|date:'j M Y' }} – {{ item.end|date:'j M Y' }}</span>
+    <a href="{% url 'admin:hr_leave_change' item.pk %}">Review</a>
+  </div>
   {% empty %}No pending requests.{% endfor %}
 </section>
-<section><h2>Manage records</h2><div class="links">
-  <a href="/admin/hr/employee/">Employees</a><a href="/admin/hr/department/">Departments</a>
-  <a href="/admin/hr/shift/">Attendance</a><a href="/admin/hr/leave/">Requests</a>
-  <a href="/admin/hr/document/">Documents</a><a href="/admin/hr/vacancy/">Vacancies</a>
-  <a href="/admin/hr/application/">Candidates</a>
-</div></section>
+<section>
+  <h2>Manage records</h2>
+  <div class="links">
+    <a href="/admin/hr/employee/">Employees</a><a href="/admin/hr/department/">Departments</a>
+    <a href="/admin/hr/shift/">Attendance</a><a href="/admin/hr/leave/">Requests</a>
+    <a href="/admin/hr/document/">Documents</a><a href="/admin/hr/vacancy/">Vacancies</a>
+    <a href="/admin/hr/application/">Candidates</a>
+  </div>
+</section>
 {% endblock %}
