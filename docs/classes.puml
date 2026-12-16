@@ -1,0 +1,91 @@
+@startuml
+skinparam shadowing false
+hide empty members
+package "HR records" {
+  class User
+  class Employee {
+    full_name
+    position
+    email
+    phone
+    monthly_salary
+  }
+  class Department { 
+    name
+  }
+  abstract class EmployeeRecord {
+    employee
+  }
+  class Leave {
+    kind
+    start
+    end
+    status
+    clean()
+  }
+  class Shift {
+    date
+    start
+    end
+    attendance
+    clean()
+  }
+  class Document {
+    number
+    kind
+    issued
+    text
+  }
+  class Vacancy {
+    title
+    description
+    is_open
+  }
+  class Application {
+    name
+    email
+    stage
+    notes
+    clean()
+  }
+  User "1" -- "0..1" Employee
+  Department "1" -- "*" Employee
+  Department "1" -- "*" Vacancy
+  Vacancy "1" -- "*" Application
+  Employee "1" -- "*" EmployeeRecord
+  EmployeeRecord <|-- Leave
+  EmployeeRecord <|-- Shift
+  EmployeeRecord <|-- Document
+}
+package Reports {
+  class ReportService <<Strategy context>> #CBE8FF {
+    strategies
+    run(name)
+  }
+  abstract class DepartmentReport <<Template Method>> #FFE9AC {
+    build()
+    {abstract} metric()
+  }
+  class Headcount <<Strategy>> #CBE8FF {
+    metric()
+  }
+  class Payroll <<Strategy>> #CBE8FF {
+    metric()
+  }
+  class Absences <<Strategy>> #CBE8FF {
+    build()
+  }
+  ReportService --> DepartmentReport : build()
+  ReportService --> Absences : build()
+  DepartmentReport <|-- Headcount
+  DepartmentReport <|-- Payroll
+}
+DepartmentReport ..> Department
+Absences ..> Leave
+class RequestForm
+class LeaveSerializer
+class Requests
+RequestForm ..> Leave
+LeaveSerializer ..> Leave
+Requests --> LeaveSerializer
+@enduml
