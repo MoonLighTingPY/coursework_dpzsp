@@ -1,0 +1,24 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Roster | People</title>
+  <link rel="stylesheet" href="{% static 'roster.css' %}">
+</head>
+<body>
+<header><nav>
+  <a class="brand" href="/">Roster</a>
+  {% if user.is_authenticated %}
+    {% if user.is_staff %}<a href="/admin/">Admin</a>{% endif %}
+    <a href="/api/">API</a>
+    <form method="post" action="/logout/">{% csrf_token %}<button>Sign out</button></form>
+  {% endif %}
+</nav></header>
+<main>
+  {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>
