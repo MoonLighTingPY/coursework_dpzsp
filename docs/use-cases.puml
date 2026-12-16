@@ -1,0 +1,36 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam usecaseBackgroundColor #EEF7F3
+actor Працівник as E
+actor "HR-адміністратор" as H
+rectangle Roster {
+  usecase "Переглянути профіль\nта оклад" as Profile
+  usecase "Переглянути графік\nі присутність" as Schedule
+  usecase "Подати заявку" as Apply
+  usecase "Перевірити дати" as Check
+  usecase "Переглянути стан заявки" as Status
+  usecase "Прочитати контракт чи наказ" as Read
+  usecase "Переглянути вакансії" as Jobs
+  usecase "Вести облік працівників\nта відділів" as Staff
+  usecase "Погодити або відхилити заявку" as Review
+  usecase "Скласти графік і\nвідмітити присутність" as Mark
+  usecase "Оформити документ" as Doc
+  usecase "Керувати вакансіями\nта етапами відбору" as Hire
+  usecase "Переглянути звіти" as Stats
+}
+E -- Profile
+E -- Schedule
+E -- Apply
+E -- Status
+E -- Read
+E -- Jobs
+Apply ..> Check : <<include>>
+Review ..> Check : <<include>>
+Staff -- H
+Review -- H
+Mark -- H
+Doc -- H
+Hire -- H
+Stats -- H
+@enduml

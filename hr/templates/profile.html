@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+{% if person %}
+<small>My workspace / {{ today|date:'j F Y' }}</small>
+<h1>{{ person.full_name }}</h1>
+<div class="columns">
+  <section class="dark"><small>{{ person.department }} / {{ person.position }}</small>
+    <strong>{{ person.monthly_salary }} UAH</strong>Monthly salary
+    <p>{{ person.email }}<br>{{ person.phone }}</p>
+  </section>
+  <section>
+    <h2>New request</h2>
+    <form method="post">{% csrf_token %}{{ form.non_field_errors }}
+      <div class="fields">
+        {% for field in form %}<label>{{ field.label }}{{ field }}{{ field.errors }}</label>{% endfor %}
+      </div>
+      <button>Send request</button>
+    </form>
+  </section>
+</div>
+<div class="columns">
+  <section>
+    <h2>Work schedule</h2>
+    <div class="scroll">
+      {% for shift in shifts %}<div class="row" {% if shift.date == today %}aria-current="date" {% endif %}>
+        <b>{{ shift.date|date:'D, j M Y' }}</b><span>{{ shift.start|time:'H:i' }} – {{ shift.end|time:'H:i' }}</span>
+        <span>{{ shift.get_attendance_display }}</span>
+      </div>{% empty %}No shifts yet.{% endfor %}
+    </div>
+  </section>
+  <div>
+    <section>
+      <h2>My requests</h2>
+      <div class="scroll">
+        {% for item in person.leave_set.all %}<div class="row"><b>{{ item.get_kind_display }}</b>
+          <span>{{ item.start|date:'j M Y' }} – {{ item.end|date:'j M Y' }}</span>
+          <span class="{{ item.status }}">{{ item.get_status_display }}</span>
+        </div>{% empty %}No requests yet.{% endfor %}
+      </div>
+    </section>
+    <section>
+      <h2>Documents</h2>
+      {% for doc in person.document_set.all %}<details>
+        <summary>{{ doc.get_kind_display }} {{ doc.number }} · {{ doc.issued }}</summary>{{ doc.text|linebreaksbr }}
+      </details>{% empty %}No documents.{% endfor %}
+    </section>
+  </div>
+</div>
+<section>
+  <h2>Open positions</h2>
+  {% for job in vacancies %}<details>
+    <summary>{{ job.title }} · {{ job.department }}</summary>{{ job.description|linebreaksbr }}
+  </details>{% empty %}No openings.{% endfor %}
+</section>
+{% else %}<h1>Profile not linked</h1>Ask HR to link your account to an employee record.{% endif %}
+{% endblock %}
